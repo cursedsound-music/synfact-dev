@@ -861,7 +861,15 @@ static int arp_view_key(void *app,const void *event)
         }
         if(!(flags&1)){
             arp_trig_flipped=arp_trig_opened=0;
-            if(arp_trig_leaving){arp_trig_leaving=0;arp_trig_popup(arp_trig_close(0));}
+            if(arp_trig_leaving){
+                arp_u8 *back=arp_trig_close(0);
+                arp_trig_leaving=0;
+                /* On to the acid generator's page when it follows ARP's
+                 * (syntakt/trig-pages.h, ST_TRIG_GEN), else page 1. */
+                if(back && st_trig_has_gen(back))
+                    arp_trig_index(back,st_trig_first(st_trig_mask(back),ST_TRIG_GEN));
+                arp_trig_popup(back);
+            }
         }
         return 1;
     }

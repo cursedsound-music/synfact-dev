@@ -16,6 +16,13 @@ save is needed for the normal power-cycle mirror path.
 Current desktop target: **OS 1.42 / core 2.0**, including the latest remote main.
 See [the port notes](../../docs/OS142-PORT.md).
 
+
+## The generator's page (core 2.12.3 line)
+
+In a bank with ACID GEN (`mods/acid-gen-st`), its page comes after ARP's two
+(`ST_TRIG_GEN` in `syntakt/trig-pages.h`). TRIG on ARP's second page steps to
+it instead of wrapping to the native TRIG page; without it, nothing changes.
+
 ## FUNC + YES and the track held with TRK (1.10.8)
 
 - **FUNC + YES** reaches the native save on both ARP pages. Until 1.10.8 the

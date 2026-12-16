@@ -41,6 +41,8 @@ bank that can change without reinstalling the firmware:
 | [Third LFO](mods/lfo3-st) | a third LFO on every track |
 | [Arpeggiator](mods/arp-st) | a Digitone-style arpeggiator on the audio tracks |
 | [POLY](mods/poly-st) | polyphonic play for digital and compatible analog tracks |
+| [SY ACID](mods/acid-st) | in development: a 303-style acid bass with its own resonant filter, accent and slide |
+| [ACID GEN](mods/acid-gen-st) | in development: an acid line generator on its own TRIG page, after ARP, for any machine |
 | [System info](mods/system-info-smz-st) | CPU and memory pages |
 | [Sample Manager](mods/sample-manager-st) | the sample pool and library, in folders |
 | [Kit bank](mods/kitload-st) | draft: the 128 kits of a chosen project (SETTINGS > KIT BANK, off by default) in RELOAD FROM PROJ, load and save; long press SETTINGS opens it |
