@@ -137,7 +137,7 @@ void lfo3_shape_preview(void *canvas,u32 wave)
     for(x=0;x<=52;x++){
         /* An increment that makes the fade two pixels wide, so it shows. */
         s32 v=lfo3_shape((u32)x*(0xffffffffu/52u),wave,0x84a000,0);
-        y=15-(int)(v>>28);                  /* -8..7 -> 23..8 */
+        y=15+(int)(v>>28);                  /* -8..7 -> 7..22: the bitmap's y runs up */
         if(y<7)y=7;
         if(y>23)y=23;
         top=y;bottom=y;
