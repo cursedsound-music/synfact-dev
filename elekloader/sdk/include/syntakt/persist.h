@@ -21,4 +21,7 @@ struct st_persistence_api {
 /* ACID GEN 0.2's shared settings, 3 words. Free on 2.12.3 banks; upstream's
  * Microtune also takes 4, so it moves before an upstream merge. */
 #define ST_PREF_ACID_GEN 4u
+/* LFO3's user shapes US1..US4 (mods/lfo3-st/editor.c): keys 6, 7 and 8,
+ * eight words each, 6 bits a point. */
+#define ST_PREF_LFO3_SHAPES 6u
 #endif
