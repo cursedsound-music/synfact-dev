@@ -18,4 +18,7 @@ struct st_persistence_api {
 #define ST_PREF_RECORDER 1u
 #define ST_PREF_KIT_BANK 2u
 #define ST_PREF_LIVE_MUTE 3u
+/* ACID GEN 0.2's shared settings, 3 words. Free on 2.12.3 banks; upstream's
+ * Microtune also takes 4, so it moves before an upstream merge. */
+#define ST_PREF_ACID_GEN 4u
 #endif
