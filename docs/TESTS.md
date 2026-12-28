@@ -2,6 +2,19 @@
 
 # Tests
 
+LFO3 2.1 (waves after RND): `python tests/test_st_lfo3_shapes.py` builds
+`mods/lfo3-st/shapes.c` with the host compiler and checks that DK1..DK4 end
+every cycle ducked (the fade is in the last block, 6 blocks at SLEW 0 and 30
+at SLEW 127) at speeds from 128 s to 1/12 s a cycle, both ways, that no step
+hides a jump, and that US1..US4 join their start; removing the fade makes it
+fail. `python tests/test_st_lfo3_shapes_emu.py --stock "$SYNTAKT_STOCK"`
+builds `shapes.c`/`shapes.s` with the bank's m68k compiler and flags and runs
+them in Unicorn with stock MAIN: `lfo3_shapes_init` keeps the stock wave and
+value tables 0..6, waves 7..14 go through `lfo3_wave_entry` with the frame
+render.s gives it, and 4000 target results equal the host build's (a wrong
+word 5 offset in `shapes.s` fails it). `test_st_lfo3_activity_emu.py` checks
+that the kernel still installs in SRAM.
+
 Core 2.7: `tests/test_st_menu_events.py [--as AS --ld LD] [--stock STOCK]`
 checks the PATTERN menu events' manifest entries, SMZ event numbers 16/17,
 the bank parser's bound and current host API; with binutils it runs both adapters
