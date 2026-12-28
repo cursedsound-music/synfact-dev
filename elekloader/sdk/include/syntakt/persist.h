@@ -20,4 +20,7 @@ struct st_persistence_api {
 #define ST_PREF_LIVE_MUTE 3u
 #define ST_PREF_MICROTUNE 4u
 #define ST_PREF_MICROTUNE_A4 5u
+/* LFO3's user shapes US1..US4 (mods/lfo3-st/editor.c): keys 6, 7 and 8,
+ * eight words each, 6 bits a point. */
+#define ST_PREF_LFO3_SHAPES 6u
 #endif
